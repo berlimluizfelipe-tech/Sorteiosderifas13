@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta para tornar o site responsivo em diferentes dispositivos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteioderifas</title>
+    <link rel="stylesheet" href="estilo.css">
+
+</head>
+<body>
+   <nav class="navbar">
+       <div class="logo"> 
+          <h1>
+             Sorteioderifas
+        </h1>
+       </div>
+   </nav>
+   
+   <header class="header">
+          <div class="headline">
+            <h2 style="font-size:70px; margin-bottom: 0%; color:#ffffff; ">Sorteios diários.</h2>
+            <h2 style="margin-top: 0%; color: #ffffff;font-size: 20px; letter-spacing: 12px;">Melhor site de rifas</h2>
+            <p style="color: #ffffff;font-family:Oswald, sans-serif; ">Nosso site tem como objetivo realizar sorteios diariamente, oferecendo oportunidades constantes para você participar e ganhar. Trabalhamos com total transparência e segurança, garantindo sorteios 100% confiáveis para que você participe com tranquilidade e confiança.
+            </p>
+          </div>
+          <div class="img-headline">
+            <img  style="max-width: 100%;" src="img/ChatGPT Image 26 de fev. de 2026, 10_59_17.png">
+          </div>
+         <hr style="color: #ffffff;width: 100%;">
+          <div class="informações">
+            <h3 style="color: #ffffff; margin-left:40px;">Resultados:</h3>
+            <span id="dataAtual" class="data">26/02/2026</span>
+
+        </div>
+        <hr style="color: #ffffff;width: 100%;">
+        
+        <script>
+            function formatarData(data) {
+                const dia = String(data.getDate()).padStart(2, '0');
+                const mes = String(data.getMonth() + 1).padStart(2, '0');
+                const ano = data.getFullYear();
+                return `${dia}/${mes}/${ano}`;
+            }
+            
+            function atualizarData() {
+                const hoje = new Date();
+                document.getElementById("dataAtual").textContent = formatarData(hoje);
+            }
+            
+            // atualiza imediatamente
+            atualizarData();
+            
+            // calcula quanto falta para a próxima meia-noite
+            function agendarAtualizacao() {
+                const agora = new Date();
+                const meiaNoite = new Date();
+            
+                meiaNoite.setHours(24, 0, 0, 0);
+            
+                const tempoRestante = meiaNoite - agora;
+            
+                setTimeout(() => {
+                    atualizarData();
+                    setInterval(atualizarData, 24 * 60 * 60 * 1000);
+                }, tempoRestante);
+            }
+            
+            agendarAtualizacao();
+        </script>
+        <style>
+            .tabela-resultado {
+              width: 100%;
+              max-width: 600px;
+              margin: 20px auto;
+              border-collapse: collapse;
+              font-family: Arial, sans-serif;
+              background: transparent;
+            }
+            
+            /* cabeçalho */
+            .tabela-resultado thead {
+              background: transparent;
+            }
+            
+            .tabela-resultado th {
+              color: #ffffff;
+              font-weight: 600;
+              padding: 14px;
+              border-bottom: 1px solid #ffffff;
+              text-align: left;
+            }
+            
+            /* linhas */
+            .tabela-resultado td {
+              color: #ffffff;
+              padding: 16px 14px;
+              border-bottom: 1px solid #ffffff;
+            }
+            
+            /* número premiado */
+            .numero-premiado {
+              font-weight: bold;
+              letter-spacing: 2px;
+            }
+            
+            /* efeito hover opcional */
+            .tabela-resultado tbody tr:hover {
+              background: rgba(255,255,255,0.08);
+            }
+            </style>
+            <table class="tabela-resultado">
+                <thead>
+                  <tr>
+                    <th>Destino</th>
+                    <th>Número premiado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>1º Prêmio</td><td class="numero-premiado" id="p1">00000</td></tr>
+                  <tr><td>2º Prêmio</td><td class="numero-premiado" id="p2">00000</td></tr>
+                  <tr><td>3º Prêmio</td><td class="numero-premiado" id="p3">00000</td></tr>
+                  <tr><td>4º Prêmio</td><td class="numero-premiado" id="p4">00000</td></tr>
+                  <tr><td>5º Prêmio</td><td class="numero-premiado" id="p5">00000</td></tr>
+                </tbody>
+              </table>
+              <script>
+                async function carregarResultados() {
+                  try {
+                    const resposta = await fetch("resultados.json?nocache=" + Date.now());
+                    const dados = await resposta.json();
+                
+                    document.getElementById("p1").textContent = dados.p1;
+                    document.getElementById("p2").textContent = dados.p2;
+                    document.getElementById("p3").textContent = dados.p3;
+                    document.getElementById("p4").textContent = dados.p4;
+                    document.getElementById("p5").textContent = dados.p5;
+                
+                  } catch (erro) {
+                    console.error("Erro ao carregar resultados:", erro);
+                  }
+                }
+                
+                carregarResultados();
+                setInterval(carregarResultados, 60000);
+                </script>
+</body>
+</html>
